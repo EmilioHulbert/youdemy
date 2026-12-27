@@ -1,0 +1,19 @@
+{
+  "format": "remac-restore-receipt-v1",
+  "snapshot": "20261225T142554Z",
+  "backup": "/mnt/backups/hermes-20261225T142554Z",
+  "runtime": {
+    "remac-hermes": "remac-recovery-local/hermes:20261225T142554Z"
+  },
+  "containers": {
+    "remac-hermes": "f2d4b24817a0d62062e64653db045500788d7b37bd6eac7b8532c2facea561cb"
+  },
+  "restart_policies": {
+    "remac-hermes": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    }
+  },
+  "gateway_host": null,
+  "status": "http-health-passed"
+}

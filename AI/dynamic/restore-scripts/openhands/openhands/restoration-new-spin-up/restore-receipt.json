@@ -1,0 +1,32 @@
+{
+  "format": "remac-restore-receipt-v1",
+  "snapshot": "20261222T173753Z",
+  "backup": "remac542/openhands-recovery@sha256:50d02fdc3a98029f37f6aa9ef8303cf3d300295ad5e19fc32ad9d70a9bf3bff7",
+  "runtime": "remac542/openhands-recovery@sha256:42b5f3cb53c6921dd7eb6fe27a66337a5e9a4ad767aee8270949336b1ab5b52a",
+  "containers": {
+    "remac-llm-gateway": "3aac564b0f35557f01cd4d2b9dae697d0941e70ce400eba91615560524032747",
+    "remac-auto-router": "2df7b824f44721dd4bc5f8310109e4d9423c939f504295c96390e8d38e4ad9ae",
+    "remac-ai-gateway": "d6958f5664da6a8df04505718e600d0be0d26379c8195272273eb30b48a714c6",
+    "openhands": "015dbcf4b1ebf1c838a07b5ed01ad9437eb85a65ccf8f06197117d0919b78f6e"
+  },
+  "restart_policies": {
+    "remac-llm-gateway": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "remac-auto-router": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "remac-ai-gateway": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    },
+    "openhands": {
+      "Name": "unless-stopped",
+      "MaximumRetryCount": 0
+    }
+  },
+  "gateway_host": "ai.freckles.dpdns.org",
+  "status": "created-stopped"
+}

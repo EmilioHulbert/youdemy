@@ -1,0 +1,73 @@
+# Install ONLY after gateway preflight succeeds. No API keys here.
+map $http_upgrade $remac_ai_connection {
+    default upgrade;
+    ''      close;
+}
+
+server {
+    listen 443 ssl;
+    server_name ai.freckles.dpdns.org;
+    ssl_certificate /etc/letsencrypt/live/ai.freckles.dpdns.org/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/ai.freckles.dpdns.org/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+    access_log /var/log/nginx/ai.freckles.dpdns.org.access.log;
+    error_log /var/log/nginx/ai.freckles.dpdns.org.error.log;
+    client_max_body_size 128M;
+    add_header Cache-Control "no-store" always;
+
+    # Entire old Basic Auth configuration is replaced, not selectively bypassed.
+    # Authentication uses Django's session, then OpenHands' native API auth.
+    location = /gateway/login/ {
+        client_max_body_size 16k;
+        proxy_pass http://127.0.0.1:8010;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header Authorization "";
+    }
+    location = /gateway/logout/ {
+        client_max_body_size 16k;
+        proxy_pass http://127.0.0.1:8010;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header Authorization "";
+    }
+    location = /_remac_auth {
+        internal;
+        proxy_pass http://127.0.0.1:8010/gateway/check/;
+        proxy_method GET;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header Authorization "";
+        proxy_set_header X-Original-Method $request_method;
+        proxy_set_header X-Original-Origin $http_origin;
+        proxy_set_header X-Original-Upgrade $http_upgrade;
+    }
+    location = / { return 302 /canvas/; }
+    location = /canvas { return 302 /canvas/; }
+    location @remac_login { return 302 /gateway/login/; }
+
+    # Browser navigation to Canvas gets the login page if its session expired.
+    location /canvas/ {
+        auth_request /_remac_auth;
+        error_page 403 = @remac_login;
+        include /etc/nginx/snippets/remac-ai-upstream.conf;
+    }
+    # Static assets and non-navigation API calls fail closed instead of getting HTML.
+    location ^~ /canvas/assets/ {
+        auth_request /_remac_auth;
+        include /etc/nginx/snippets/remac-ai-upstream.conf;
+    }
+    location / {
+        auth_request /_remac_auth;
+        include /etc/nginx/snippets/remac-ai-upstream.conf;
+    }
+}
+
+server {
+    listen 80;
+    server_name ai.freckles.dpdns.org;
+    return 301 https://$host$request_uri;
+}
