@@ -1,0 +1,7 @@
+{
+  "format": "remac-openhands-recovery-v1",
+  "snapshot_utc": "20261224T070434Z",
+  "runtime_ref": "remac542/openhands-recovery@sha256:7c4f7d62dfe36cdc9fa7bc768e4041f8f25d4d28945a1b9b620a7234f1799b9b",
+  "recipient": "B4B17D3576D8B91A1C0D361A9E28CAFBA0922654",
+  "architecture": "x86_64"
+}

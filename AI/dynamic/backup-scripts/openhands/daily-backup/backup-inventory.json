@@ -1,0 +1,281 @@
+{
+  "hostname": "remacodes-vnic",
+  "architecture": "x86_64",
+  "timestamp": "2026-12-22T16:23:53.792567+00:00",
+  "containers": [
+    {
+      "name": "openhands",
+      "image": "sha256:7e70a3cdf25b5b9c2682693723994c7bd5460de9c6d266499022d2b60dd9356b",
+      "image_id": "sha256:7e70a3cdf25b5b9c2682693723994c7bd5460de9c6d266499022d2b60dd9356b",
+      "image_size_bytes": 4675186885,
+      "architecture": "amd64",
+      "status": "running",
+      "user": "openhands",
+      "working_directory": "/",
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "openhands-state",
+          "Source": "/var/lib/docker/volumes/openhands-state/_data",
+          "Destination": "/home/openhands/.openhands",
+          "Driver": "local",
+          "Mode": "z",
+          "RW": true,
+          "Propagation": ""
+        },
+        {
+          "Type": "bind",
+          "Source": "/opt/openhands/projects",
+          "Destination": "/projects",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "networks": [
+        "bridge",
+        "remac-llm-net"
+      ],
+      "port_bindings": {
+        "8000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8000"
+          }
+        ]
+      },
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      },
+      "memory_limit": 7516192768,
+      "environment_names": [
+        "LOCAL_BACKEND_API_KEY",
+        "PATH",
+        "OH_ENABLE_VSCODE",
+        "OPENHANDS_BUILD_GIT_SHA",
+        "OPENHANDS_BUILD_GIT_REF",
+        "ACP_NODE_DIR",
+        "LC_ALL",
+        "LANG",
+        "LOG_JSON",
+        "OH_ACP_SKILL_SOURCING",
+        "EDITOR",
+        "VISUAL",
+        "GIT_EDITOR",
+        "CODE_SERVER_ROOT",
+        "CHROME_BIN",
+        "PUPPETEER_EXECUTABLE_PATH",
+        "CHROMIUM_FLAGS",
+        "LD_LIBRARY_PATH",
+        "AGENT_CANVAS_BUILD_GIT_SHA",
+        "AGENT_CANVAS_BUILD_GIT_REF",
+        "AGENT_CANVAS_BASE_PATH",
+        "VITE_POSTHOG_API_KEY",
+        "OH_SESSION_API_KEYS_0"
+      ],
+      "compose": {}
+    },
+    {
+      "name": "remac-auto-router",
+      "image": "sha256:7aea3ef0f3a64e8089d1fc2c82ebbfeca306d5375dadc6ee56df1dbe8bd95b23",
+      "image_id": "sha256:7aea3ef0f3a64e8089d1fc2c82ebbfeca306d5375dadc6ee56df1dbe8bd95b23",
+      "image_size_bytes": 2708568225,
+      "architecture": "amd64",
+      "status": "running",
+      "user": "65532:65532",
+      "working_directory": "/app",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/opt/remac-llm-gateway/auto-router/router.py",
+          "Destination": "/remac_auto.py",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        }
+      ],
+      "networks": [
+        "remac-llm-net"
+      ],
+      "port_bindings": {
+        "4000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "4011"
+          }
+        ]
+      },
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      },
+      "memory_limit": 402653184,
+      "environment_names": [
+        "PYTHONDONTWRITEBYTECODE",
+        "PATH",
+        "SSL_CERT_FILE",
+        "LITELLM_RELEASE_TAG",
+        "PYTHONPATH",
+        "PYTHONUNBUFFERED",
+        "HOME",
+        "LITELLM_NON_ROOT",
+        "PRISMA_BINARY_CACHE_DIR",
+        "PRISMA_CLI_PATH",
+        "PRISMA_CLI_QUERY_ENGINE_TYPE",
+        "PRISMA_SKIP_POSTINSTALL_GENERATE",
+        "PRISMA_HIDE_UPDATE_MESSAGE",
+        "CHECKPOINT_DISABLE",
+        "PRISMA_ENGINES_CHECKSUM_IGNORE_MISSING",
+        "PRISMA_OFFLINE_MODE"
+      ],
+      "compose": {}
+    },
+    {
+      "name": "remac-llm-gateway",
+      "image": "ghcr.io/berriai/litellm:v1.114.1",
+      "image_id": "sha256:7aea3ef0f3a64e8089d1fc2c82ebbfeca306d5375dadc6ee56df1dbe8bd95b23",
+      "image_size_bytes": 2708568225,
+      "architecture": "amd64",
+      "status": "running",
+      "user": "65532:65532",
+      "working_directory": "/app",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/opt/remac-llm-gateway/config.yaml",
+          "Destination": "/app/config.yaml",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        }
+      ],
+      "networks": [
+        "remac-llm-net"
+      ],
+      "port_bindings": {
+        "4000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "4010"
+          }
+        ]
+      },
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      },
+      "memory_limit": 1610612736,
+      "environment_names": [
+        "NVIDIA_API_KEY",
+        "GEMINI_API_KEY",
+        "LITELLM_MASTER_KEY",
+        "LITELLM_IMAGE",
+        "PATH",
+        "SSL_CERT_FILE",
+        "LITELLM_RELEASE_TAG",
+        "PYTHONPATH",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONUNBUFFERED",
+        "HOME",
+        "LITELLM_NON_ROOT",
+        "PRISMA_BINARY_CACHE_DIR",
+        "PRISMA_CLI_PATH",
+        "PRISMA_CLI_QUERY_ENGINE_TYPE",
+        "PRISMA_SKIP_POSTINSTALL_GENERATE",
+        "PRISMA_HIDE_UPDATE_MESSAGE",
+        "CHECKPOINT_DISABLE",
+        "PRISMA_ENGINES_CHECKSUM_IGNORE_MISSING",
+        "PRISMA_OFFLINE_MODE"
+      ],
+      "compose": {
+        "com.docker.compose.project": "remac-llm-gateway",
+        "com.docker.compose.project.config_files": "/opt/remac-llm-gateway/compose.yaml",
+        "com.docker.compose.project.working_dir": "/opt/remac-llm-gateway",
+        "com.docker.compose.service": "gateway"
+      }
+    },
+    {
+      "name": "remac-ai-gateway",
+      "image": "remac-ai-gateway:1.0",
+      "image_id": "sha256:c06b9ef32d145902472caca63bc48ec3c724382f2c9afcac8c5d7147ed3ce897",
+      "image_size_bytes": 153286779,
+      "architecture": "amd64",
+      "status": "running",
+      "user": "10001:10001",
+      "working_directory": "/app",
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/opt/remac-ai-gateway/state",
+          "Destination": "/state",
+          "Mode": "",
+          "RW": true,
+          "Propagation": "rprivate"
+        }
+      ],
+      "networks": [
+        "bridge"
+      ],
+      "port_bindings": {
+        "8010/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8010"
+          }
+        ]
+      },
+      "restart_policy": {
+        "Name": "unless-stopped",
+        "MaximumRetryCount": 0
+      },
+      "memory_limit": 402653184,
+      "environment_names": [
+        "GATEWAY_SECRET_KEY",
+        "GATEWAY_HOST",
+        "PATH",
+        "LANG",
+        "GPG_KEY",
+        "PYTHON_VERSION",
+        "PYTHON_SHA256",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONUNBUFFERED"
+      ],
+      "compose": {}
+    }
+  ],
+  "host_paths": [
+    {
+      "path": "/opt/openhands",
+      "exists": true
+    },
+    {
+      "path": "/opt/openhands/projects",
+      "exists": true
+    },
+    {
+      "path": "/opt/remac-llm-gateway",
+      "exists": true
+    },
+    {
+      "path": "/opt/remac-ai-gateway",
+      "exists": true
+    },
+    {
+      "path": "/opt/remac-ai-gateway/state",
+      "exists": true
+    },
+    {
+      "path": "/opt/dynamic/openhands",
+      "exists": true
+    },
+    {
+      "path": "/etc/nginx",
+      "exists": true
+    },
+    {
+      "path": "/etc/letsencrypt",
+      "exists": true
+    }
+  ]
+}

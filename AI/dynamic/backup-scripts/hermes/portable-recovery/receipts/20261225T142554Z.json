@@ -1,0 +1,10 @@
+{
+  "format": "remac-hermes-portable-v1",
+  "snapshot_utc": "20261225T142554Z",
+  "runtime_image": "remac-recovery-local/hermes:20261225T142554Z",
+  "recipient": "B4B17D3576D8B91A1C0D361A9E28CAFBA0922654",
+  "architecture": "x86_64",
+  "container": "remac-hermes",
+  "volume": "remac-hermes-data",
+  "network": "remac-hermes-net"
+}

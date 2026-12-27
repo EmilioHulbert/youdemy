@@ -3,3 +3,4 @@ venv3/
 *.pyc
 __pycache__/
 
+**/.dockerhub-token
